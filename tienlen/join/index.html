@@ -31,6 +31,8 @@
   }
   .code small { display: block; color: #cfc4ab; }
   .code b { font-size: 32px; letter-spacing: 7px; margin-right: -7px; }
+  .code.big { padding: 18px 10px; }
+  .code.big b { font-size: 48px; }
   a.go, a.store { display: block; text-decoration: none; border-radius: 14px; font-weight: 700; }
   a.go { padding: 16px; font-size: 20px; background: #d9a648; color: #3a2200; }
   .get { margin: 26px 0 10px; font-size: 15px; }
@@ -69,13 +71,17 @@
     title: 'Bạn được mời vào bàn Tiến Lên', home: 'Tien Len Club',
     sub: 'Bấm nút bên dưới để vào thẳng bàn.', homeSub: 'Tiến Lên Miền Nam cùng bạn bè.',
     code: 'Mã bàn', copied: 'Đã chép mã', go: 'Vào bàn', open: 'Mở game',
-    get: 'Chưa có game? Tải về, rồi bấm lại lời mời này.'
+    get: 'Chưa có game? Tải về, rồi bấm lại lời mời này.',
+    pcSub: 'Mở link này trên điện thoại, hoặc nhập mã bàn này trong game.',
+    pcGet: 'Chưa có game? Tải về điện thoại.'
   };
   var en = {
     title: 'You’re invited to a Tiến Lên table', home: 'Tien Len Club',
     sub: 'Tap the button to go straight to the table.', homeSub: 'Southern Tiến Lên with friends.',
     code: 'Table code', copied: 'Code copied', go: 'Join the table', open: 'Open the game',
-    get: 'No game yet? Get it, then tap this invite again.'
+    get: 'No game yet? Get it, then tap this invite again.',
+    pcSub: 'Open this link on your phone, or type this code in the game.',
+    pcGet: 'No game yet? Get it on your phone.'
   };
   var t = /^vi/i.test(navigator.language || 'vi') ? vi : en;
   document.documentElement.lang = t === vi ? 'vi' : 'en';
@@ -86,12 +92,16 @@
   var android = /Android/i.test(ua);
   // iPads say they are Macs.
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  // Windows, Linux: no app there answers the button, so the code leads instead.
+  var pc = !android && !ios && !/Macintosh/.test(ua);
 
   $('title').textContent = code ? t.title : t.home;
-  $('sub').textContent = code ? t.sub : t.homeSub;
-  $('get').textContent = t.get;
+  $('sub').textContent = code ? (pc ? t.pcSub : t.sub) : t.homeSub;
+  $('get').textContent = pc ? t.pcGet : t.get;
   $('get').hidden = !code;
-  $('code').hidden = $('go').hidden = !code;
+  $('code').hidden = !code;
+  $('go').hidden = !code || pc;
+  if (pc) $('code').className += ' big';
   if (android) $('apple').hidden = true;
   if (ios) $('play').hidden = true;
   if (!code) return;
