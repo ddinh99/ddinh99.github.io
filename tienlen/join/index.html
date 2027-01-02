@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tien Len Club: vào bàn chơi Tiến Lên</title>
+<meta name="description" content="Bấm để vào bàn cùng bạn bè. Tap to join the table.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Vào bàn Tiến Lên cùng mình nhé!">
+<meta property="og:description" content="Bấm để vào bàn. Tap to join the table on Tien Len Club.">
+<meta property="og:image" content="https://ddinh99.github.io/tienlen/join/preview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh; padding: 24px 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 30%, #1d4a3a, #0a1420 75%) fixed;
+    color: #fbefd8; text-align: center;
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 380px; }
+  .icon { width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 8px 24px #0008; }
+  h1 { margin: 16px 0 4px; font-size: 25px; line-height: 1.25; }
+  p { margin: 0; color: #cfc4ab; }
+  .code {
+    margin: 20px 0; padding: 10px; border: 0; border-radius: 14px; width: 100%;
+    background: #0006; color: inherit; font: inherit; cursor: pointer;
+  }
+  .code small { display: block; color: #cfc4ab; }
+  .code b { font-size: 32px; letter-spacing: 7px; margin-right: -7px; }
+  a.go, a.store { display: block; text-decoration: none; border-radius: 14px; font-weight: 700; }
+  a.go { padding: 16px; font-size: 20px; background: #d9a648; color: #3a2200; }
+  .get { margin: 26px 0 10px; font-size: 15px; }
+  .stores { display: flex; gap: 10px; }
+  a.store { flex: 1; padding: 11px 6px; font-size: 15px; border: 1px solid #d9a64899; color: #ffe9b3; }
+  [hidden] { display: none !important; }
+  /* A phone held sideways: the button must show without scrolling. */
+  @media (max-height: 480px) and (orientation: landscape) {
+    body { padding: 8px 20px; }
+    main { max-width: 620px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: center; }
+    .icon { display: none; }
+    h1 { margin: 0; font-size: 20px; grid-column: 1 / -1; }
+    #sub { font-size: 15px; grid-column: 1 / -1; }
+    .code { margin: 10px 0; padding: 5px; }
+    .code b { font-size: 24px; }
+    .get { margin: 0; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+  <button class="code" id="code" type="button"><small id="codeLabel"></small><b id="codeText"></b></button>
+  <a class="go" id="go"></a>
+  <p class="get" id="get"></p>
+  <div class="stores">
+    <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.ddinh.tienlen">Google Play</a>
+    <a class="store" id="apple" href="https://apps.apple.com/us/app/tien-len-club-thirteen-cards/id6846632713">App Store</a>
+  </div>
+</main>
+<script>
+(function () {
+  var vi = {
+    title: 'Bạn được mời vào bàn Tiến Lên', home: 'Tien Len Club',
+    sub: 'Bấm nút bên dưới để vào thẳng bàn.', homeSub: 'Tiến Lên Miền Nam cùng bạn bè.',
+    code: 'Mã bàn', copied: 'Đã chép mã', go: 'Vào bàn', open: 'Mở game',
+    get: 'Chưa có game? Tải về, rồi bấm lại lời mời này.'
+  };
+  var en = {
+    title: 'You’re invited to a Tiến Lên table', home: 'Tien Len Club',
+    sub: 'Tap the button to go straight to the table.', homeSub: 'Southern Tiến Lên with friends.',
+    code: 'Table code', copied: 'Code copied', go: 'Join the table', open: 'Open the game',
+    get: 'No game yet? Get it, then tap this invite again.'
+  };
+  var t = /^vi/i.test(navigator.language || 'vi') ? vi : en;
+  document.documentElement.lang = t === vi ? 'vi' : 'en';
+  var $ = function (id) { return document.getElementById(id); };
+  var m = /[?&]r=([A-Za-z0-9]{5})(?:&|$)/.exec(location.search);
+  var code = m && m[1].toUpperCase();
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  // iPads say they are Macs.
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  $('title').textContent = code ? t.title : t.home;
+  $('sub').textContent = code ? t.sub : t.homeSub;
+  $('get').textContent = t.get;
+  $('get').hidden = !code;
+  $('code').hidden = $('go').hidden = !code;
+  if (android) $('apple').hidden = true;
+  if (ios) $('play').hidden = true;
+  if (!code) return;
+
+  $('codeLabel').textContent = t.code;
+  $('codeText').textContent = code;
+  $('code').onclick = function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(code).then(function () { $('codeLabel').textContent = t.copied; }, function () {});
+  };
+  $('go').textContent = t.go;
+  // Android: straight into the app, or to Google Play without it.
+  $('go').href = android
+    ? 'intent://r/' + code + '#Intent;scheme=tienlenclub;package=com.ddinh.tienlen;S.browser_fallback_url=' +
+      encodeURIComponent($('play').href) + ';end'
+    : 'tienlenclub://r/' + code;
+})();
+</script>
+</body>
+</html>

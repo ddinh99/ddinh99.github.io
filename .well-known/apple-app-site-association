@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "6JKVW5TLPW.com.ddinh.tienlen"
+        ],
+        "components": [
+          {
+            "/": "/tienlen/join*"
+          }
+        ]
+      }
+    ]
+  }
+}
